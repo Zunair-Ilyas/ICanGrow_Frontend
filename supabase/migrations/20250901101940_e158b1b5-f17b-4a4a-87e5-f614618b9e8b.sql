@@ -1,0 +1,7 @@
+-- Insert sample inventory lots with required fields
+INSERT INTO inventory_lots (id, lot_code, product_type, product_name, strain, stage, status, facility, coa_approved, expiry_date, created_by, created_at) VALUES
+('aaaa1111-1111-1111-1111-111111111111', 'LOT-2024-001', 'flower', 'Premium Flower - Blue Dream', 'Blue Dream', 'packaging', 'approved', 'Facility A', true, '2025-06-01', '00000000-0000-4000-8000-000000000001', now()),
+('bbbb2222-2222-2222-2222-222222222222', 'LOT-2024-002', 'flower', 'Premium Flower - OG Kush', 'OG Kush', 'packaging', 'approved', 'Facility A', true, '2025-05-15', '00000000-0000-4000-8000-000000000001', now()),
+('cccc3333-3333-3333-3333-333333333333', 'LOT-2024-003', 'flower', 'Premium Flower - White Widow', 'White Widow', 'packaging', 'approved', 'Facility B', true, '2025-07-01', '00000000-0000-4000-8000-000000000001', now()),
+('dddd4444-4444-4444-4444-444444444444', 'LOT-2024-004', 'flower', 'Premium Flower - Girl Scout Cookies', 'Girl Scout Cookies', 'packaging', 'approved', 'Facility A', true, '2025-06-15', '00000000-0000-4000-8000-000000000001', now()),
+('eeee5555-5555-5555-5555-555555555555', 'LOT-2024-005', 'flower', 'Premium Flower - Purple Haze', 'Purple Haze', 'packaging', 'approved', 'Facility B', true, '2025-08-01', '00000000-0000-4000-8000-000000000001', now());

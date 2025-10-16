@@ -1,0 +1,21 @@
+-- Insert stock levels with minimal columns
+INSERT INTO stock_levels (lot_id, available_quantity) VALUES
+('aaaa1111-1111-1111-1111-111111111111', 150),
+('bbbb2222-2222-2222-2222-222222222222', 200),
+('cccc3333-3333-3333-3333-333333333333', 100),
+('dddd4444-4444-4444-4444-444444444444', 175),
+('eeee5555-5555-5555-5555-555555555555', 125);
+
+-- Insert sample dispatches with required columns only
+INSERT INTO dispatches (id, dispatch_number, client_id, origin_facility, status, created_by) VALUES
+('disp1111-1111-1111-1111-111111111111', 'DISP-2024-001', '11111111-1111-1111-1111-111111111111', 'Facility A', 'delivered', '00000000-0000-4000-8000-000000000001'),
+('disp2222-2222-2222-2222-222222222222', 'DISP-2024-002', '22222222-2222-2222-2222-222222222222', 'Facility A', 'confirmed', '00000000-0000-4000-8000-000000000001'),
+('disp3333-3333-3333-3333-333333333333', 'DISP-2024-003', '33333333-3333-3333-3333-333333333333', 'Facility B', 'created', '00000000-0000-4000-8000-000000000001');
+
+-- Insert dispatch items (this might have different column structure too)
+INSERT INTO dispatch_items (dispatch_id, lot_id, quantity, unit_of_measure, available_at_selection) VALUES
+('disp1111-1111-1111-1111-111111111111', 'aaaa1111-1111-1111-1111-111111111111', 50, 'units', 150),
+('disp1111-1111-1111-1111-111111111111', 'bbbb2222-2222-2222-2222-222222222222', 30, 'units', 200),
+('disp2222-2222-2222-2222-222222222222', 'cccc3333-3333-3333-3333-333333333333', 25, 'units', 100),
+('disp2222-2222-2222-2222-222222222222', 'dddd4444-4444-4444-4444-444444444444', 40, 'units', 175),
+('disp3333-3333-3333-3333-333333333333', 'eeee5555-5555-5555-5555-555555555555', 35, 'units', 125);

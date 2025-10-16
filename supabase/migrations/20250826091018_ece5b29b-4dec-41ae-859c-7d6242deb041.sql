@@ -1,0 +1,64 @@
+-- Migrate existing deviations to QMS records table
+INSERT INTO public.qms_records (
+  record_type,
+  batch_id,
+  stage_id,
+  title,
+  status,
+  severity,
+  assignee_id,
+  created_by,
+  created_at,
+  updated_at,
+  due_date,
+  data
+)
+SELECT 
+  'deviation'::qms_record_type as record_type,
+  batch_id,
+  stage_id,
+  title,
+  CASE 
+    WHEN status = 'open' THEN 'open'
+    WHEN status = 'in_progress' THEN 'in_progress'  
+    WHEN status = 'resolved' THEN 'closed'
+    ELSE status
+  END::qms_record_status as status,
+  CASE 
+    WHEN severity = 'low' THEN 'low'
+    WHEN severity = 'medium' THEN 'medium'
+    WHEN severity = 'high' THEN 'high'
+    ELSE 'medium'
+  END::qms_severity as severity,
+  assignee as assignee_id,
+  reported_by as created_by,
+  created_at,
+  updated_at,
+  -- Set due date based on severity (high = 24h, medium = 72h, low = 7d)
+  CASE 
+    WHEN severity = 'high' THEN created_at + INTERVAL '1 day'
+    WHEN severity = 'medium' THEN created_at + INTERVAL '3 days'
+    ELSE created_at + INTERVAL '7 days'
+  END as due_date,
+  jsonb_build_object(
+    'description', description,
+    'occurred_at', occurred_at,
+    'root_cause', root_cause,
+    'corrective_action', corrective_action,
+    'preventive_action', preventive_action,
+    'auto_generated', auto_generated,
+    'category', CASE 
+      WHEN description ILIKE '%temperature%' OR description ILIKE '%humidity%' THEN 'Environment'
+      WHEN description ILIKE '%pest%' OR description ILIKE '%bug%' THEN 'Pest'
+      WHEN auto_generated = true THEN 'Environment'
+      ELSE 'Process'
+    END,
+    'attachments', '[]'::jsonb
+  ) as data
+FROM public.deviations
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.qms_records 
+  WHERE record_type = 'deviation' 
+  AND title = deviations.title 
+  AND created_at = deviations.created_at
+);
